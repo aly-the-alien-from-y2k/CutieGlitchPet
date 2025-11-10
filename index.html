@@ -2,13 +2,13 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<title>CutieGlitchPet</title>
+<title>Missão do Bichinho - Upgrade Visual</title>
 <style>
   body {
     font-family: Arial;
     background-color: #bdf;
     text-align: center;
-    transition: background-color 1s, color 1s;
+    transition: background-color 1.2s, color 1.2s;
   }
 
   body.avancado {
@@ -16,14 +16,13 @@
     color: #f5f5f5;
   }
 
-  h1 {
-    margin-top: 20px;
-  }
+  h1 { margin-top: 20px; }
 
   #bichinho img {
     width: 70px;
     transition: transform 0.7s;
     cursor: pointer;
+    position: relative;
   }
 
   .glitch {
@@ -50,9 +49,7 @@
     transition: background 0.3s;
   }
 
-  button:hover {
-    background: #ffc;
-  }
+  button:hover { background: #ffc; }
 
   body.avancado button:hover {
     background: #333;
@@ -68,11 +65,11 @@
 </head>
 <body>
 
-<h1>🌸 Cutie Glitch Pet 🌸</h1>
+<h1>🌸 A Aventura do Bichinho 🌸</h1>
 
 <!-- Música e sons -->
 <audio id="musicaFundo" src="bgm.mp3" loop></audio>
-<audio id="somGlitch" src="glitch.mp3"></audio>
+<audio id="somGlitch" src="glitch.wav"></audio>
 
 <div id="cenario">🌞 Jardim colorido e calmo 🌞</div>
 <p id="dialogo">O sol está tão brilhante!! Olha que lindas flores e borboletas, vamos brincar!!</p>
@@ -83,11 +80,11 @@
 
 <ul id="mudanca3">
   <li>Missão 1: Explorar o jardim</li>
-  <li>Missão 2: Colher frutas</li>
-  <li>Missão 3: Entrar na floresta misteriosa</li>
-  <li>Missão 4: Escolher caminhos entre a mata</li>
-  <li style="display:none;">Missão 5: Enfrentar culto</li>
-  <li style="display:none;">Missão 6: Continuar jogo?</li>
+  <li>Missão 2: Achar a chave dourada</li>
+  <li>Missão 3: Abrir o portão misterioso</li>
+  <li>Missão 4: Descobrir o segredo do sol</li>
+  <li style="display:none;">Missão 5: Entrar na floresta escura</li>
+  <li style="display:none;">Missão 6: Enfrentar o culto</li>
 </ul>
 
 <p id="final"></p>
@@ -108,30 +105,31 @@
 let missaoIndex = 0;
 let dialogoIndex = 0;
 let cenarioIndex = 0;
+let andando = false;
 
-// --- Diálogos e cenários ---
+// --- Diálogos ---
 const dialogos = [
   "O sol está tão brilhante!! Olha que lindas flores e borboletas, vamos brincar!!",
-  "Espera... o que é aquilo na sua porta?",
+  "Espera... o que é aquilo na porta?",
   "O vento parou... o jardim parece me observar.",
   "Tem algo errado aqui..."
 ];
 
+// --- Cenários ---
 const cenarios = [
-  "🌞 Jardim colorido e calmo 🌞",
-  "🌅 O céu escurece lentamente 🌅",
-  "🌑 Silêncio total. O sol sumiu e as trevas prevaleceram 🌑"
+  { texto: "🌞 Jardim colorido e calmo 🌞", cor: "#bdf" },
+  { texto: "🌅 O céu escurece lentamente 🌅", cor: "#fae3b1" },
+  { texto: "🌑 Silêncio total. O sol sumiu 🌑", cor: "#222" }
 ];
 
-// --- Funções do jogo ---
+// --- Funções ---
 function glitch() {
   const bichinho = document.getElementById('sprite');
   bichinho.classList.add('glitch');
   document.getElementById('somGlitch').play();
-
   setTimeout(() => {
     bichinho.classList.remove('glitch');
-    alert('Frase estranha: "Seria legal você estar dentro do jogo, comigo..."');
+    alert('Frase estranha: "O jardim está vivo..."');
   }, 2000);
 }
 
@@ -156,12 +154,10 @@ function avancarDialogo() {
 }
 
 function mudarCenario() {
-  const cenario = document.getElementById('cenario');
   cenarioIndex = (cenarioIndex + 1) % cenarios.length;
-  cenario.textContent = cenarios[cenarioIndex];
-
-  const cores = ["#bdf", "#fae3b1", "#222"];
-  document.body.style.backgroundColor = cores[cenarioIndex];
+  const cenario = document.getElementById("cenario");
+  cenario.textContent = cenarios[cenarioIndex].texto;
+  document.body.style.backgroundColor = cenarios[cenarioIndex].cor;
 }
 
 function escolha(opcao) {
@@ -176,30 +172,39 @@ function escolha(opcao) {
 
 // --- Música ---
 function pausarMusica() { document.getElementById('musicaFundo').pause(); }
-function tocarMusica() { document.getElementById('musicaFundo').play(); }
+function tocarMusica() { 
+  const musica = document.getElementById('musicaFundo'); 
+  musica.volume = 0.3;
+  musica.play(); 
+}
 
-// --- Animação do bichinho ---
-let andando = false;
+// --- Bichinho andando ---
+const limites = { xMin: 0, xMax: 400, yMin: 0, yMax: 200 };
 document.getElementById("bichinho").addEventListener("click", () => {
-  const sprite = document.getElementById("sprite");
   if (!andando) {
     andando = true;
+    const sprite = document.getElementById("sprite");
+    
+    posX = Math.floor(Math.random() * (limites.xMax - limites.xMin + 1));
+    posY = Math.floor(Math.random() * (limites.yMax - limites.yMin + 1));
+    
     sprite.src = "bichinho2.png";
-    sprite.style.transform = "translateX(50px)";
+    sprite.style.transform = `translate(${posX}px, ${posY}px)`;
+
     setTimeout(() => {
       sprite.src = "bichinho1.png";
-      sprite.style.transform = "translateX(0)";
       andando = false;
     }, 700);
   }
 });
 
-// --- Ativar música ao primeiro clique (autoplay bloqueado) ---
+// --- Tocar música ao primeiro clique ---
 document.body.addEventListener("click", () => {
   const musica = document.getElementById("musicaFundo");
-  musica.volume = 12;
+  musica.volume = 0.3;
   musica.play();
 }, { once: true });
+
 </script>
 
 </body>
