@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<title>CutieGlitchPet</title>
+<title>Missão do Bichinho</title>
 <style>
   body {
     font-family: Arial;
@@ -68,11 +68,11 @@
 </head>
 <body>
 
-<h1>🌸 Cutie Glitch Pet 🌸</h1>
+<h1>🌸 A Aventura do Bichinho 🌸</h1>
 
 <!-- Música e sons -->
 <audio id="musicaFundo" src="bgm.mp3" loop></audio>
-<audio id="somGlitch" src="glitch.mp3"></audio>
+<audio id="somGlitch" src="glitch.wav"></audio>
 
 <div id="cenario">🌞 Jardim colorido e calmo 🌞</div>
 <p id="dialogo">O sol está tão brilhante!! Olha que lindas flores e borboletas, vamos brincar!!</p>
@@ -83,11 +83,11 @@
 
 <ul id="mudanca3">
   <li>Missão 1: Explorar o jardim</li>
-  <li>Missão 2: Colher frutas</li>
-  <li>Missão 3: Entrar na floresta misteriosa</li>
-  <li>Missão 4: Escolher caminhos entre a mata</li>
-  <li style="display:none;">Missão 5: Enfrentar culto</li>
-  <li style="display:none;">Missão 6: Continuar jogo?</li>
+  <li>Missão 2: Achar a chave dourada</li>
+  <li>Missão 3: Abrir o portão misterioso</li>
+  <li>Missão 4: Descobrir o segredo do sol</li>
+  <li style="display:none;">Missão 5: Entrar na floresta escura</li>
+  <li style="display:none;">Missão 6: Enfrentar o culto</li>
 </ul>
 
 <p id="final"></p>
@@ -112,7 +112,7 @@ let cenarioIndex = 0;
 // --- Diálogos e cenários ---
 const dialogos = [
   "O sol está tão brilhante!! Olha que lindas flores e borboletas, vamos brincar!!",
-  "Espera... o que é aquilo na sua porta?",
+  "Espera... o que é aquilo na porta?",
   "O vento parou... o jardim parece me observar.",
   "Tem algo errado aqui..."
 ];
@@ -120,7 +120,7 @@ const dialogos = [
 const cenarios = [
   "🌞 Jardim colorido e calmo 🌞",
   "🌅 O céu escurece lentamente 🌅",
-  "🌑 Silêncio total. O sol sumiu e as trevas prevaleceram 🌑"
+  "🌑 Silêncio total. O sol sumiu 🌑"
 ];
 
 // --- Funções do jogo ---
@@ -131,7 +131,7 @@ function glitch() {
 
   setTimeout(() => {
     bichinho.classList.remove('glitch');
-    alert('Frase estranha: "Seria legal você estar dentro do jogo, comigo..."');
+    alert('Frase estranha: "O jardim está vivo..."');
   }, 2000);
 }
 
@@ -197,10 +197,12 @@ document.getElementById("bichinho").addEventListener("click", () => {
 // --- Ativar música ao primeiro clique (autoplay bloqueado) ---
 document.body.addEventListener("click", () => {
   const musica = document.getElementById("musicaFundo");
-  musica.volume = 12;
+  musica.volume = 0.3;
   musica.play();
 }, { once: true });
 </script>
 
 </body>
 </html>
+
+
